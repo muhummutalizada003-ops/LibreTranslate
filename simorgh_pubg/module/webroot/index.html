@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سیمرغ برای پابجی</title>
+<link rel="stylesheet" href="/internal/insets.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><h1>سیمرغ</h1><p id="device">در حال خواندن گوشی…</p></div>
+  <button id="power" class="primary" disabled>…</button>
+</header>
+<p id="state" class="state" role="status"></p>
+
+<section aria-labelledby="h-live">
+  <h2 id="h-live">وضعیت زنده</h2>
+  <dl class="stats">
+    <div><dt>دمای باتری</dt><dd id="temp">–</dd></div>
+    <div><dt>فشار حرارتی</dt><dd id="thermal">–</dd></div>
+    <div><dt>رم آزاد</dt><dd id="mem">–</dd></div>
+  </dl>
+  <div id="cpus" class="cpus" dir="ltr"></div>
+</section>
+
+<section aria-labelledby="h-history">
+  <h2 id="h-history">فریم واقعی بازی‌ها</h2>
+  <p id="empty" class="hint">بعد از اولین بازی، میانگین فریم واقعی اینجا می‌آید.</p>
+  <table id="history" hidden>
+    <thead><tr><th>زمان</th><th>مدت</th><th>میانگین فریم</th><th>اوج دما</th><th>رندر</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<section aria-labelledby="h-set">
+  <h2 id="h-set">تنظیمات هنگام بازی</h2>
+  <label class="row"><span>قفل روی ۱۲۰ هرتز<small>بعد از بازی به حالت قبل برمی‌گردد</small></span><input type="checkbox" data-key="refresh"></label>
+  <label class="row"><span>خاموش کردن ذخیره‌ی نیرو<small>اگر روشن باشد، پردازنده را محدود می‌کند</small></span><input type="checkbox" data-key="saver"></label>
+  <label class="row"><span>مزاحم نشوید<small>اعلان‌ها وسط بازی نمی‌آیند</small></span><input type="checkbox" data-key="dnd"></label>
+  <label class="row"><span>بستن برنامه‌های پس‌زمینه<small>با رم ۱۲ گیگ معمولاً لازم نیست</small></span><input type="checkbox" data-key="clean"></label>
+  <label class="row"><span>رزولوشن رندر<small>کمتر یعنی خنک‌تر و کمی تارتر. بازی را ببندید و دوباره باز کنید</small></span>
+    <select data-key="scale"><option value="off">کامل</option><option value="0.9">۹۰٪</option><option value="0.8">۸۰٪</option><option value="0.7">۷۰٪</option><option value="0.6">۶۰٪</option></select></label>
+  <label class="row"><span>نسخه‌ی پابجی</span><select data-key="pkg" id="pkg"></select></label>
+</section>
+
+<section aria-labelledby="h-tools">
+  <h2 id="h-tools">ابزارها</h2>
+  <div class="buttons">
+    <button id="compile">کامپایل بازی</button>
+    <button id="showlog">گزارش کار</button>
+    <button id="revert" class="danger">بازگشت همه‌چیز</button>
+  </div>
+  <p class="hint">کامپایل چند دقیقه طول می‌کشد و بیشتر باز شدن بازی را سریع‌تر می‌کند تا فریم را.</p>
+  <pre id="log" dir="ltr" hidden></pre>
+</section>
+<script src="app.js"></script>
+</body>
+</html>
